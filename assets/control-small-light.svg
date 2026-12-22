@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 360 278" role="img" aria-label="Perplexity 29.01 before fine-tuning, 5.49 after human text only, 4.31 after half synthetic text" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<text x="0" y="20" fill="#1f2328" font-size="15" font-weight="400" text-anchor="start">Before fine-tuning</text>
+<path d="M0 32H286.0q4 0 4 4V52q0 4 -4 4H0Z" fill="#c8cfd6"/>
+<text x="302" y="50" fill="#1f2328" font-size="15" font-weight="600" text-anchor="start">29.01</text>
+<text x="0" y="98" fill="#1f2328" font-size="15" font-weight="600" text-anchor="start">After human text only</text>
+<path d="M0 110H50.9q4 0 4 4V130q0 4 -4 4H0Z" fill="#b4411b"/>
+<text x="66.8811" y="128" fill="#1f2328" font-size="15" font-weight="600" text-anchor="start">5.49</text>
+<text x="0" y="176" fill="#1f2328" font-size="15" font-weight="400" text-anchor="start">After half synthetic text</text>
+<path d="M0 188H39.1q4 0 4 4V208q0 4 -4 4H0Z" fill="#c8cfd6"/>
+<text x="55.0851" y="206" fill="#1f2328" font-size="15" font-weight="600" text-anchor="start">4.31</text>
+</svg>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 360 278" role="img" aria-label="Perplexity 29.01 before fine-tuning, 5.49 after human text only, 4.31 after half synthetic text" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
-<text x="0" y="20" fill="#1f2328" font-size="15" font-weight="400" text-anchor="start">Before fine-tuning</text>
+<text x="0" y="20" fill="#1f2328" font-size="15" font-weight="400" text-anchor="start">Perplexity before fine-tuning</text>
 <path d="M0 32H286.0q4 0 4 4V52q0 4 -4 4H0Z" fill="#c8cfd6"/>
 <text x="302" y="50" fill="#1f2328" font-size="15" font-weight="600" text-anchor="start">29.01</text>
 <text x="0" y="98" fill="#1f2328" font-size="15" font-weight="600" text-anchor="start">After human text only</text>

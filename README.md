@@ -4,6 +4,8 @@ I build inference and data systems, and I run the experiment that could prove th
 
 Rust, Python, Go and TypeScript. Sequential testing, retrieval evaluation, data contracts.
 
+[LinkedIn](https://www.linkedin.com/in/ananya-tiwari0212/)
+
 ### An inference gateway that keeps its receipts
 
 [Stratum](https://github.com/ananyat6979-commits/Stratum) is an LLM gateway in Rust. It commits each routing decision to an ordered log before the request leaves, and a Go tool reads the log back. A Python engine supplies the sequential tests for comparing routing strategies. You can run the round-robin path in a few commands without downloading a model.

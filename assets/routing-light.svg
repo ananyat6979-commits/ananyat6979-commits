@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 840 278" role="img" aria-label="Four requests, each logged before it reaches one of two workers" font-family="ui-sans-serif,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<text x="0" y="20" fill="#59636e" font-size="18" font-weight="400" text-anchor="start">request</text>
+<text x="330" y="20" fill="#59636e" font-size="18" font-weight="400" text-anchor="middle">logged</text>
+<text x="678" y="20" fill="#59636e" font-size="18" font-weight="400" text-anchor="start">sent to</text>
+<text x="0" y="66" fill="#1f2328" font-size="17" font-weight="400" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">0b89574e</text>
+<path d="M96 60H316" fill="none" stroke="#c8cfd6" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M344 60C495 60 495 90 652 90" fill="none" stroke="#c8cfd6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="323" y="53" width="14" height="14" rx="3" fill="#b4411b"/>
+<text x="0" y="116" fill="#1f2328" font-size="17" font-weight="400" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">2acc71db</text>
+<path d="M96 110H316" fill="none" stroke="#c8cfd6" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M344 110C495 110 495 180 652 180" fill="none" stroke="#c8cfd6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="323" y="103" width="14" height="14" rx="3" fill="#b4411b"/>
+<text x="0" y="166" fill="#1f2328" font-size="17" font-weight="400" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">ae23a7d9</text>
+<path d="M96 160H316" fill="none" stroke="#c8cfd6" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M344 160C495 160 495 90 652 90" fill="none" stroke="#c8cfd6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="323" y="153" width="14" height="14" rx="3" fill="#b4411b"/>
+<text x="0" y="216" fill="#1f2328" font-size="17" font-weight="400" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">6f528602</text>
+<path d="M96 210H316" fill="none" stroke="#c8cfd6" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M344 210C495 210 495 180 652 180" fill="none" stroke="#c8cfd6" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="323" y="203" width="14" height="14" rx="3" fill="#b4411b"/>
+<circle cx="660.0" cy="90.0" r="7" fill="#1f2328"/>
+<text x="678" y="96" fill="#1f2328" font-size="18" font-weight="600" text-anchor="start">worker-0</text>
+<circle cx="660.0" cy="180.0" r="7" fill="#1f2328"/>
+<text x="678" y="186" fill="#1f2328" font-size="18" font-weight="600" text-anchor="start">worker-1</text>
+</svg>

@@ -43,9 +43,9 @@ Shares requests between several copies of a language model, and records why each
   <img align="right" width="340" src="assets/stratum-light.svg" alt="Eight conversations of eight messages. Taking turns switched worker 29 times, routing by history switched 0 times.">
 </picture>
 
-It can take turns, or send a conversation back to the copy that has already read it. In a test with stand-in models, taking turns switched copies 29 times and routing by history never did. I have not measured yet whether that makes answers faster.
+It can take turns, or send a conversation back to the copy that has already read it. In a test with stand-in models, taking turns switched copies 29 times and routing by history never did. When I ran it with a real model on two GPUs, with long shared openings in the prompts, routing by history cut the average wait by 22%, and a second, longer run gave 23%. With no shared openings it made no difference.
 
-[Code](https://github.com/ananyat6979-commits/Stratum)
+[See the result](https://github.com/ananyat6979-commits/Stratum/tree/main/benchmarks/results/two_backends_2026-12-23) · [Code](https://github.com/ananyat6979-commits/Stratum)
 
 <br clear="right">
 

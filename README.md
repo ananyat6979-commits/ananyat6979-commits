@@ -21,6 +21,8 @@ Picture a café with two cooks and one waiter. The cooks are copies of an AI mod
 
 These tests ran on one machine, with stand-ins for the models. With a real model on two GPUs, sending a question to the server that had already read its long opening cut the average wait by 22%. Without shared openings it made no difference.
 
+Later I repeated the failure tests with a real model of 7 billion parameters on two GPUs. With one part at a time stopped, frozen or slowed down, 3,546 of 3,547 questions were answered. Then I put the whole system on Kubernetes, which spreads it over several machines, so I could switch off an entire machine. That lost 24 of 2,062 questions. When it was the machine with the main database, nearly all questions were turned down until a copy took over, which took up to 80 seconds. My three machines were containers on one computer, with stand-ins for the models. I haven't run it in a real cloud yet.
+
 ### How Stratum works
 
 Stratum is a gateway, a program that stands between an app and the servers that run the AI model. The app sends every question to Stratum, and Stratum decides which server answers it.
@@ -44,7 +46,7 @@ Here are the same five steps in the café.
 </picture>
 </p>
 
-[How I broke it and fixed it](https://github.com/ananyat6979-commits/Stratum/blob/main/docs/postmortems/2026-12-22-one-worker-down.md) · [Speed test](https://github.com/ananyat6979-commits/Stratum/tree/main/benchmarks/results/two_backends_2026-12-23) · [Code](https://github.com/ananyat6979-commits/Stratum)
+[How I broke it and fixed it](https://github.com/ananyat6979-commits/Stratum/blob/main/docs/postmortems/2026-12-22-one-worker-down.md) · [Speed test](https://github.com/ananyat6979-commits/Stratum/tree/main/benchmarks/results/two_backends_2026-12-23) · [GPU test](https://github.com/ananyat6979-commits/Stratum/blob/main/docs/postmortems/2026-12-22-one-worker-down.md#with-a-larger-model-on-two-gpus) · [Kubernetes test](https://github.com/ananyat6979-commits/Stratum/tree/main/system/kubernetes) · [Code](https://github.com/ananyat6979-commits/Stratum)
 
 ## DocMind
 
@@ -59,6 +61,8 @@ Say you ask a question in a library. The librarian finds the right pages, and so
 
 **The reader gave up more than half the time, with the answer in front of it.** I used 200 questions with known answers, and a small language model as the reader. For 177 of them, both pages it needed were on the table, and in 95 of those it still said the answer wasn't there. Only 14 questions went unanswered because a page was missing, so the reader is the part to fix.
 
+So I looked for the reason. The reader had to say whether there was an answer before it had looked for one. Now it first copies the sentence that comes closest, compares it with the question, and only then decides. After that it takes a second look, and can take its answer back. I tried it on 600 new questions, half of them without an answer. It gave a right answer to 64% of those that have one, up from 49%. Of those that have none, it still answered 16%, down from 32%. It also gives up on 30% of the questions that have an answer, so there's more to do. This was one small model on English text from Wikipedia, and every answer now takes two requests instead of one.
+
 ### How DocMind works
 
 The language model never sees your whole file. DocMind finds the five passages that fit your question best, and the model has to answer from those, with quotes. This is called retrieval-augmented generation, or RAG.
@@ -72,7 +76,7 @@ When you add a file:
 When you ask a question:
 
 4. The question is turned into 384 numbers too, and the five passages with the closest numbers are picked. I also tried adding a keyword search and a second model that sorts the results again. That found 89% of the needed passages instead of 94%, so it's switched off.
-5. The language model gets the question and the five passages. For every claim it makes, it has to give the exact quote and say which passage it's from. It can also say that the answer isn't there.
+5. The language model gets the question and the five passages. For every claim it makes, it has to give the exact quote and say which passage it's from. It can also say that the answer isn't there. To decide that, it first copies the sentence that comes closest and compares it with the question. If it does answer, it gets one more short question, with only the quoted passage in view: does this text really give that answer? If not, the answer is taken back.
 6. Ordinary code, with no AI in it, looks for each quote in its passage and compares the numbers in the claim with the numbers in the quote. If something doesn't match, the answer is held back.
 7. A quote can be real and still not prove the claim. In a review of 25 claims, that happened twice. So every answer is marked unverified until you approve, correct or reject it.
 
@@ -87,7 +91,7 @@ Here are the same seven steps in the library.
 </picture>
 </p>
 
-[See recorded runs](https://ananyat6979-commits.github.io/DocMind/) · [Code](https://github.com/ananyat6979-commits/DocMind)
+[See recorded runs](https://ananyat6979-commits.github.io/DocMind/) · [Test of the new reader](https://github.com/ananyat6979-commits/DocMind/tree/main/reports/releases/r16) · [Code](https://github.com/ananyat6979-commits/DocMind)
 
 ## Data Integrity Compiler
 
